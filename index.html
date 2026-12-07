@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>i am a cyborg, you are a cyborg, we are a cyborg</title>
+  <link rel="icon" type="image/png" href="media/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="style.css?v=67">
+  <script src="main.js?v=67" defer></script>
+  <!-- p5.js 2.4.0 (lib/, LGPL) draws the pieces in sketches.js. Without it the quotes still show. -->
+  <script src="lib/p5.min.js" defer></script>
+  <script src="sketches.js?v=67" defer></script>
+  <noscript><style>#enter { display: none; }</style></noscript>
+</head>
+<body>
+
+  <!--
+    HOW THIS PAGE WORKS
+    The NFC stickers open this page: one long scroll with no headings. It is
+    built from blocks (<li class="row">) that hold sources (quotes, images,
+    video) and a PIECE you play with (drawn with p5.js in sketches.js). The
+    blocks are invisible; they only tell each piece when it is on screen. There are no questions: the receipt at the bottom
+    is made from what people's hands did.
+
+    A piece runs while its section is on screen and pauses when it scrolls
+    away. Everything fades in the first time it comes into view.
+
+    On each <li class="row">:
+      data-key    short name (no spaces)
+    Inside, <div class="piece" data-piece="..."> names the p5 piece:
+      chimera, seam, edge, lineage, scan, hand, noise (see sketches.js)
+
+    Reorder by moving whole <li> blocks.
+    After editing main.js, sketches.js or style.css, bump the ?v= number on
+    their links above so phones don't keep an old copy.
+    Lines marked DRAFT are placeholder wording.
+  -->
+
+  <!-- TAP TO ENTER: full-screen, removed after the first tap -->
+  <button id="enter" type="button" aria-label="tap to enter"><span class="pill" aria-hidden="true">ⓣⓐⓟ ⓣⓞ ⓔⓝⓣⓔⓡ</span></button>
+
+  <!-- OPENING: the VNS Matrix manifesto, after Damon Zucconi's "Cons".
+       main.js shows it through a 50-character window that moves one letter
+       per line, so the text crawls down the page. The top line follows you. -->
+  <section class="cons" id="cons" aria-label="VNS Matrix, A Cyberfeminist Manifesto for the 21st Century">
+    <p class="cons-text">we are the modern cunt<br>
+      positive anti reason<br>
+      unbounded unleashed unforgiving<br>
+      we see art with our cunt we make art with our cunt<br>
+      we believe in jouissance madness holiness and poetry<br>
+      we are the virus of the new world disorder<br>
+      rupturing the symbolic from within<br>
+      saboteurs of big daddy mainframe<br>
+      the clitoris is a direct line to the matrix<br>
+      VNS MATRIX<br>
+      terminators of the moral code<br>
+      mercenaries of slime<br>
+      go down on the altar of abjection<br>
+      probing the visceral temple we speak in tongues<br>
+      infiltrating disrupting disseminating<br>
+      corrupting the discourse<br>
+      we are the future cunt<br>
+      "A Cyberfeminist Manifesto for the 21st Century"</p>
+  </section>
+  <div class="cons-now" id="cons-now" aria-hidden="true"></div>
+
+  <ol class="rows">
+    <!-- 0 · the manifesto: VNS Matrix -->
+    <li class="row" data-key="marks">
+      <div class="row-body">
+        <figure class="fragment">
+          <img src="media/vns-manifesto-sphere.jpg" alt="The VNS Matrix manifesto printed in black type wrapped around a pale blue sphere." width="603" height="603" loading="lazy">
+          <figcaption>VNS Matrix, <em>A Cyberfeminist Manifesto for the 21st Century</em>, 1991</figcaption>
+        </figure>
+      </div>
+    </li>
+
+
+    <!-- 0 · VNS Matrix, All New Gen · video -->
+    <li class="row" data-key="allnewgen">
+      <div class="row-body">
+        <figure class="fragment">
+          <!-- Vimeo embed: loads when the row opens. If it won't play, the link still works. -->
+          <div class="embed">
+            <iframe data-src="https://player.vimeo.com/video/860387019?app_id=122963&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;playsinline=1" title="VNS Matrix, All New Gen" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <figcaption>VNS Matrix, <em>All New Gen</em> compilation (Josephine Starrs, Julianne Pierce, Virginia Barratt, Francesca da Rimini). <a href="https://vimeo.com/860387019" target="_blank" rel="noopener">watch on vimeo</a></figcaption>
+        </figure>
+        <figure class="fragment">
+          <blockquote><p>In this game you become a component of the matrix, joining ANG in her quest to sabotage the databanks of Big Daddy Mainframe …</p></blockquote>
+          <figcaption>VNS Matrix, <em>All New Gen</em>, 1992, via <a href="https://cyberfeminismindex.com/all-new-gen/" target="_blank" rel="noopener">Cyberfeminism Index</a></figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <!-- 1 · the myth: what a cyborg is · tap a band; an exquisite-corpse chimera -->
+    <li class="row" data-key="organism">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>This essay is an effort to build an ironic political myth faithful to feminism, socialism, and materialism.</p></blockquote>
+          <figcaption>Donna Haraway · <em>A Cyborg Manifesto</em> · 1985</figcaption>
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>A cyborg is a cybernetic organism, a hybrid of machine and organism, a creature of social reality as well as a creature of fiction.</p></blockquote>
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>By the late twentieth century, our time, a mythic time, we are all chimeras, theorized and fabricated hybrids of machine and organism; in short, we are cyborgs.</p></blockquote>
+        </figure>
+        <div class="piece" data-piece="chimera" data-src="media/gaultier-1992.jpg" aria-label="A runway model in a headset of metal antennae, drawn in letters that spell out parts of a body. Where a finger passes, the letters turn into flickering pink machine code."></div>
+      </div>
+    </li>
+
+    <!-- 2 · machines come alive · drag the seam between machine and body -->
+    <li class="row" data-key="robots">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>Late twentieth-century machines have made thoroughly ambiguous the difference between natural and artificial, mind and body, self-developing and externally designed, and many other distinctions that used to apply to organisms and machines.</p></blockquote>
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>Our machines are disturbingly lively, and we ourselves frighteningly inert.</p></blockquote>
+        </figure>
+        <figure class="fragment">
+          <img src="media/screen-836.gif" alt="A glowing cyan screen filmed again and again inside itself, each copy stamped 8:36, stepping down like stairs." width="350" height="243" loading="lazy">
+        </figure>
+        <div class="piece" data-piece="seam" data-src="media/biological-robots.jpg" aria-label="Vintage poster: a figure split down the middle, one half machine parts, one half a pale human body, with the words We are biological robots."></div>
+      </div>
+    </li>
+
+    <!-- 3 · machines vanish, bodies spill past the skin · grow tendrils that take things in -->
+    <li class="row" data-key="skin">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>Modern machines are quintessentially microelectronic devices: they are everywhere and they are invisible.</p></blockquote>
+        </figure>
+        <figure class="fragment">
+          <img src="media/formula-for-computer-art.gif" alt="Animated diagram titled FORMULA FOR COMPUTER ART: inputs such as earthquakes, stock markets, breath and death pass through an input interpreter, invisible algorithms and invisible memory, and an output controller, to displays, dynamic graphs, lighting and a moving robot." width="640" height="420" loading="lazy">
+          <figcaption>Jim Campbell, <em>Formula for Computer Art</em>, 1996</figcaption>
+        </figure>
+        <figure class="fragment">
+          <img src="media/civilization-of-the-mind.jpg" alt="Pink typewriter text on a blue screen: We will create a civilization of the mind in Cyberspace." width="746" height="373" loading="lazy">
+          <figcaption>John Perry Barlow, <em>A Declaration of the Independence of Cyberspace</em>, 1996</figcaption>
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>Why should our bodies end at the skin, or include at best other beings encapsulated by skin?</p></blockquote>
+        </figure>
+        <div class="piece" data-piece="edge"></div>
+        <figure class="fragment">
+          <blockquote>
+            <p>The cyborg image can be read in two ways: as a coupling between a human being and an electronic mechanical apparatus, or as the identity of organisms embedded in a cybernetic information system. In the first sense, the coupling between human and machine is located within the body itself—the boundary between the material body and the artificial machine is surgically redrawn. In the second sense, however, the boundary between the body and technology is socially inscribed, at once indistinct and arbitrary, but no less functional. A cyborg body, as Gregory Bateson might argue, “is not bounded by the skin but includes all external pathways along which information can travel.” […] Cyborg bodies are definitionally transgressive of a dominant culture order, not so much because of their “constructed” nature, but rather because of the indeterminacy of their hybrid design.</p>
+          </blockquote>
+          <figcaption>Anne Balsamo, <em>Technologies of the Gendered Body: Reading Cyborg Women</em>, Duke University Press, 1996, p. 11</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <!-- 4 · bodies read as code · hold a finger on the body and machines read it -->
+    <li class="row" data-key="touch">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>Communications technologies and biotechnologies are the crucial tools recrafting our bodies.</p></blockquote>
+        </figure>
+        <figure class="fragment">
+          <img src="media/phone-face.jpg" alt="A face assembled from old phones and cameras laid side by side: hair, eyes, nose and lips each on a different screen." width="750" height="1000" loading="lazy">
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>No objects, spaces, or bodies are sacred in themselves; any component can be interfaced with any other if the proper standard, the proper code, can be constructed for processing signals in a common language.</p></blockquote>
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>Our bodies, ourselves; bodies are maps of power and identity. Cyborgs are no exception.</p></blockquote>
+        </figure>
+        <!-- systems that read the body are listed in sketches.js (SYSTEMS) -->
+        <div class="piece" data-piece="scan" data-src="media/dna-sluts.jpg" aria-label="The DNA Sluts: three plastic action-figure women in armour and wings stand on a swirling psychedelic background under the word SLUTS. The page reads the figure you hold with biometric scanner graphics."></div>
+        <p class="caption">The DNA Sluts, still from VNS Matrix, <em>All New Gen</em>. Image courtesy of Virginia Barratt.</p>
+      </div>
+    </li>
+
+    <!-- 5 · the answer: affinity, not identity · choose projects from the index; a thread joins them -->
+    <li class="row" data-key="index">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>Gender, race, or class consciousness is an achievement forced on us by the terrible historical experience of the contradictory social realities of patriarchy, colonialism, and capitalism.</p></blockquote>
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>But there has also been a growing recognition of another response through coalition—affinity, not identity.</p></blockquote>
+        </figure>
+        <!-- names come from cfi.json (every entry of cyberfeminismindex.com) -->
+        <div class="piece" data-piece="lineage" aria-label="Titles from the Cyberfeminism Index drifting as small pills; dragging pulls them together and links the ones that touch."></div>
+        <p class="caption">Mindy Seu, <a href="https://cyberfeminismindex.com/" target="_blank" rel="noopener"><em>Cyberfeminism Index</em></a>, 2020–</p>
+      </div>
+    </li>
+
+    <!-- 6 · seizing the tools · hold the hand to make it move -->
+    <li class="row" data-key="writing">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>Cyborg writing is about the power to survive, not on the basis of original innocence, but on the basis of seizing the tools to mark the world that marked them as other.</p></blockquote>
+        </figure>
+        <div class="piece" data-piece="hand" data-src="media/hands.gif" data-ratio="0.5633" aria-label="A hand slowly curling its fingers against a pale wall. It moves only while you hold your finger on it."></div>
+        <figure class="fragment haraway">
+          <blockquote><p>Cyborg unities are monstrous and illegitimate; in our present political circumstances, we could hardly hope for more potent myths for resistance and recoupling.</p></blockquote>
+        </figure>
+      </div>
+    </li>
+
+    <!-- 8 · noise · hold for static, on screen and as sound -->
+    <li class="row" data-key="noise">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>That is why cyborg politics insist on noise and advocate pollution, rejoicing in the illegitimate fusions of animal and machine.</p></blockquote>
+        </figure>
+        <figure class="fragment">
+          <img src="media/signal-noise.gif" alt="A glitching video signal: pale figures smear sideways into torn white scanlines on black." width="480" height="320" loading="lazy">
+        </figure>
+        <div class="piece" data-piece="noise" data-src="media/plugged-in.jpg" aria-label="Grainy black and white photo of a bald head from behind, a cable plugged into the back of the neck."></div>
+      </div>
+    </li>
+
+    <!-- 9 · the end: responsibility, then the receipt · keep this one last -->
+    <li class="row" data-key="receipt" id="final">
+      <div class="row-body">
+        <figure class="fragment haraway">
+          <blockquote><p>Though both are bound in the spiral dance, I would rather be a cyborg than a goddess.</p></blockquote>
+        </figure>
+        <figure class="fragment">
+          <img src="media/gaultier-1992.jpg" alt="A runway model in a black dress with a headset of metal antennae holding tarot cards, a clear sphere at her chest and a pendulum in her hand." width="1216" height="1800" loading="lazy">
+          <figcaption>Jean Paul Gaultier, A/W 1992</figcaption>
+        </figure>
+        <figure class="fragment">
+          <img src="media/the-art-happens-here.jpg" alt="Diagram titled maximum SORROW: two figures face a device between them, arrows looping from each head to the device and back. Both bodies read THE ART HAPPENS HERE." width="500" height="300" loading="lazy">
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>The machine is not an it to be animated, worshipped, and dominated. The machine is us, our processes, an aspect of our embodiment.</p></blockquote>
+        </figure>
+        <figure class="fragment">
+          <img src="media/robot-care.jpg" alt="A woman in a face mask crouches on a station floor, holding up a white humanoid robot that has slumped over." width="628" height="667" loading="lazy">
+        </figure>
+        <figure class="fragment haraway">
+          <blockquote><p>We are responsible for boundaries; we are they.</p></blockquote>
+        </figure>
+        <label class="visually-hidden" for="name">Type your name. It will be printed on your receipt under CYBORG, followed by the VNS Matrix manifesto.</label>
+        <input class="name" id="name" type="text" maxlength="32" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="your name" enterkeyhint="done">
+        <!-- the receipt, drawn by main.js (drawReceipt); this exact picture is what prints -->
+        <canvas class="receipt" id="receipt" width="576" height="200" aria-label="Your receipt: CYBORG and your name in large ASCII letters, then the VNS Matrix manifesto."></canvas>
+        <button type="button" class="act pill" id="print">print</button>
+        <p class="printed" id="printed" hidden></p>
+        <button type="button" class="act pill quiet" id="restart">start over</button>
+      </div>
+    </li>
+
+  </ol>
+
+  <!-- CHORUS AUDIO (later phase: "everyone speaks at once"). Triggered from main.js. -->
+  <audio id="chorus" preload="none" src="media/chorus.mp3"></audio>
+
+</body>
+</html>
