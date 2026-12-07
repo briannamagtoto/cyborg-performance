@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>printer controls</title>
+<!-- Brianna's own print buttons. Only works on the laptop running
+     printer/server.py, at http://localhost:8001/control.html; the server
+     refuses these prints from any other device. Not linked from the site. -->
+<style>
+  :root { --pink: #ff1755; --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1.25rem 4rem; font: 16px/1.4 var(--sans); color: #111; background: #fff; }
+  main { max-width: 34rem; margin: 0 auto; }
+  h1 { font-size: 1.1rem; font-weight: 500; color: var(--pink); margin: 0 0 0.25rem; }
+  p.note { color: #777; font-size: 0.85rem; margin: 0 0 2rem; }
+  h2 { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #777; margin: 2rem 0 0.75rem; }
+  .grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  button { font: inherit; color: var(--pink); background: #fff; border: 1.5px solid var(--pink); border-radius: 999px; padding: 0.55rem 1rem; cursor: pointer; }
+  button:hover { background: var(--pink); color: #fff; }
+  button:disabled { opacity: 0.4; cursor: wait; }
+  label { color: #777; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.25rem; }
+  select { font: inherit; color: var(--pink); border: 1.5px solid var(--pink); border-radius: 999px; padding: 0.3rem 0.6rem; background: #fff; }
+  #log { margin-top: 2.5rem; border-top: 1.5px dashed var(--pink); padding-top: 1rem; font-size: 0.85rem; color: #555; }
+  #log div { margin-bottom: 0.3rem; }
+  #log .err { color: var(--pink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>printer controls</h1>
+  <p class="note">Only for this laptop. Each button prints straight away; flipbooks take a few seconds to prepare the first time.</p>
+
+  <h2>Flipbooks</h2>
+  <div class="grid">
+    <button data-kind="strip" data-gif="hands">the hand</button>
+    <button data-kind="strip" data-gif="signal-noise">the glitch</button>
+    <button data-kind="strip" data-gif="screen-836">the 8:36 screen</button>
+    <button data-kind="strip" data-gif="formula-for-computer-art">formula for computer art</button>
+    <label>pages
+      <select id="pages"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+  </div>
+
+  <h2>Text</h2>
+  <div class="grid">
+    <button data-kind="quotes">every quote</button>
+    <button data-kind="crawl">manifesto crawl</button>
+    <label>letters per line
+      <select id="step"><option>2</option><option>3</option><option selected>4</option><option>6</option></select>
+    </label>
+  </div>
+
+  <h2>Audience</h2>
+  <div class="grid">
+    <button data-kind="reprint">reprint the last receipt</button>
+  </div>
+
+  <h2>Printer</h2>
+  <div class="grid">
+    <button data-kind="test">test print</button>
+    <button data-kind="feed">feed and cut</button>
+  </div>
+
+  <div id="log"></div>
+</main>
+<script>
+  const log = document.getElementById("log");
+  function note(text, err) {
+    const d = document.createElement("div");
+    d.textContent = new Date().toLocaleTimeString() + "  " + text;
+    if (err) d.className = "err";
+    log.prepend(d);
+  }
+  document.querySelectorAll("button[data-kind]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const what = { kind: b.dataset.kind };
+      if (b.dataset.gif) {
+        what.gif = b.dataset.gif;
+        what.pages = document.getElementById("pages").value;
+      }
+      if (what.kind === "crawl") what.step = document.getElementById("step").value;
+      b.disabled = true;
+      note("Sending: " + b.textContent);
+      fetch("/control/print", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what) })
+        .then((r) => r.json().catch(() => ({ ok: false, message: "The server said " + r.status })))
+        .then((res) => note(res.message || (res.ok ? "Done." : "Something went wrong."), !res.ok))
+        .catch(() => note("The print server is not running on this laptop.", true))
+        .finally(() => { b.disabled = false; });
+    });
+  });
+</script>
+</body>
+</html>
